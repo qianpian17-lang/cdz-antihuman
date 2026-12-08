@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="115" fill="#18191B" />
+  <g transform="translate(139, 74) scale(0.78)" fill="#566E30">
+    <path d="M 0 7
+             Q 0 0, 7 0
+             L 172 0
+             C 245 0, 300 48, 300 112
+             C 300 132, 292 150, 276 162
+             L 65.33 320
+             L 28 320
+             C 11 320, 0 306, 0 286
+             C 0 268, 5 256.5, 16 246
+             L 174 96
+             L 7 96
+             Q 0 96, 0 89
+             Z" />
+    <path d="M 123.33 320
+             L 293 320
+             Q 300 320, 300 313
+             L 300 187.5
+             Z" />
+  </g>
+  <text x="256" y="404" dx="3" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="6">CDZ</text>
+  <text x="256" y="440" dx="5" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#566E30" text-anchor="middle" letter-spacing="10">ANTIHUMAN</text>
+</svg>

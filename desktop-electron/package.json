@@ -1,0 +1,95 @@
+{
+  "name": "dsh-ide-desktop",
+  "productName": "CDZ antihuman",
+  "version": "1.0.0",
+  "description": "CDZ antihuman 多 AI 编程助手协同 IDE 桌面端",
+  "main": "src/main.cjs",
+  "private": true,
+  "scripts": {
+    "dev": "electron .",
+    "dist:win": "node scripts/dist-win.cjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "site.qianxiang.dshide",
+    "productName": "CDZ antihuman",
+    "toolsets": {
+      "nsis": "1.2.1"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "afterPack": "./scripts/after-pack.cjs",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../pc-ide",
+        "to": "runtime/pc-ide",
+        "filter": [
+          "**/*",
+          "!data/**",
+          "!data",
+          "!scripts/**",
+          "!scripts",
+          "!.tmp/**",
+          "!.tmp"
+        ]
+      },
+      {
+        "from": "../shared-protocol",
+        "to": "runtime/shared-protocol"
+      },
+      {
+        "from": "../plugins",
+        "to": "runtime/plugins"
+      },
+      {
+        "from": "../mobile-web",
+        "to": "runtime/mobile-web"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "CDZ-antihuman-Setup-${version}.${ext}",
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CDZ antihuman",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://agent.qianxiang.site/releases"
+      }
+    ]
+  }
+}

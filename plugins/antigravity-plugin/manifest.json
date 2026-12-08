@@ -1,0 +1,27 @@
+{
+  "id": "antigravity",
+  "name": "Google Antigravity CLI",
+  "shortName": "Antigravity",
+  "version": "1.0.0",
+  "minHostVersion": "1.0.0",
+  "adapterType": "protocol-adapter",
+  "costTier": "deep-reasoning",
+  "entry": "index.js",
+  "badge": "只读规划 · Google 官方 CLI",
+  "description": "通过本机未修改的 Google Antigravity CLI（agy）执行只读规划；使用 CLI 自己的登录，不读取或传递 OAuth 凭据。提示词和规划所需工作区内容会发送给 Google；不会作为编码执行 Agent。",
+  "cliConfig": {
+    "command": "agy",
+    "versionArgs": ["--version"],
+    "argsTemplate": "--input-format stream-json --output-format stream-json --mode=plan --print-timeout 10m",
+    "promptMode": "stdin",
+    "stdinFormat": "antigravity-stream-json",
+    "credentialIsolation": "google-cli",
+    "strictExitCode": true,
+    "fallbackMode": "readonly"
+  },
+  "capabilities": [
+    "task.exec",
+    "workspace.read",
+    "network.llm"
+  ]
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSH 发布与报错中心</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="console-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="../../assets/icon.png" alt="DSH" class="brand-icon" />
+        <div class="brand-titles">
+          <h1>DSH 发布与报错中心</h1>
+          <span id="headerServerLabel">https://agent.qianxiang.site</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="bugs">
+          <span>Bug 与反馈</span>
+          <span class="tab-badge hidden" id="navOpenBadge">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="releases">
+          <span>版本与上传发布</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="settings">
+          <span>连接设置</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="conn-pill" id="connStatusPill">○ 未连接</span>
+        <button type="button" class="btn btn-sm" id="btnGlobalRefresh">↻ 刷新</button>
+      </div>
+    </header>
+
+    <div id="bannerNotice" class="banner-notice hidden"></div>
+
+    <!-- Tab 1: Bug & Feedback Center -->
+    <main class="tab-view" id="view-bugs">
+      <section class="kpi-grid">
+        <div class="kpi-card"><span class="kpi-label">待处理</span><strong id="kpiOpen" class="kpi-val">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">近 24 小时</span><strong id="kpi24h" class="kpi-val">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">自动报错</span><strong id="kpiAuto" class="kpi-val">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">主动反馈</span><strong id="kpiFeedback" class="kpi-val">-</strong></div>
+        <div class="kpi-card"><span class="kpi-label">已解决</span><strong id="kpiResolved" class="kpi-val">-</strong></div>
+      </section>
+
+      <section class="toolbar">
+        <select id="filterType" class="select">
+          <option value="all">全部类型</option>
+          <option value="feedback">主动反馈</option>
+          <option value="auto_error">自动报错</option>
+        </select>
+        <select id="filterStatus" class="select">
+          <option value="all">全部状态</option>
+          <option value="open" selected>待处理</option>
+          <option value="resolved">已处理</option>
+          <option value="ignored">已忽略</option>
+        </select>
+        <input id="filterQuery" class="input flex-1" placeholder="搜索错误码、模块名、反馈描述、版本号..." />
+        <span class="poll-hint" id="pollHintLabel">自动轮询：30s</span>
+      </section>
+
+      <section class="bugs-split">
+        <div class="panel">
+          <div class="panel-head">
+            <span>报错与反馈列表</span>
+            <span id="listCountMeta">0 条</span>
+          </div>
+          <div class="report-list" id="reportList">
+            <div class="empty-box">请先在「连接设置」中填入管理口令</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>详情与近 5 分钟脱敏日志</span>
+            <span id="detailIdMeta" class="mono">-</span>
+          </div>
+          <div class="detail-body" id="detailBody">
+            <div class="empty-box">点击左侧任意记录查看详情</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab 2: Build & Release Upload -->
+    <main class="tab-view hidden" id="view-releases">
+      <div class="releases-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <span>1. 本地版本号与一键打包（Windows .exe）</span>
+            <span id="localVersionTag" class="mono">当前 v-</span>
+          </div>
+          <div class="panel-body">
+            <div class="field-row">
+              <div class="field flex-1">
+                <label for="bumpVersionInput">新版本号</label>
+                <input id="bumpVersionInput" class="input mono" placeholder="例如 1.0.1" />
+              </div>
+              <button type="button" class="btn" id="btnBumpVersion">同步版本号</button>
+              <button type="button" class="btn btn-primary" id="btnRunWinBuild">一键构建 Windows .exe</button>
+            </div>
+            <details class="build-log-details" id="buildLogDetails">
+              <summary>查看打包日志 <span id="buildStatusTag" class="muted"></span></summary>
+              <pre id="buildLogPre" class="log-pre mono"></pre>
+            </details>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span>2. 上传新版本到服务器</span>
+            <button type="button" class="btn btn-xs" id="btnPickUploadFiles">+ 手动选择文件</button>
+          </div>
+          <div class="panel-body">
+            <div class="drop-zone" id="uploadDropZone">
+              可勾选下方自动扫描到的构建产物，或直接将 <code>.exe</code> / <code>.blockmap</code> / <code>latest.yml</code> 拖到这里
+            </div>
+            <div class="artifact-list" id="localArtifactsList"></div>
+
+            <div class="upload-progress-box hidden" id="uploadProgressBox">
+              <div class="progress-meta">
+                <span id="uploadProgressLabel">准备上传...</span>
+                <span id="uploadProgressPct" class="mono">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="uploadProgressFill" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="actions-end">
+              <button type="button" class="btn" id="btnRescanDist">重新扫描 dist/</button>
+              <button type="button" class="btn btn-primary" id="btnUploadSelected">一键上传并发布</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel span-2">
+          <div class="panel-head">
+            <span>3. 服务器线上已发布文件（/releases/）</span>
+            <span id="remoteReleaseCount" class="mono">0 个文件</span>
+          </div>
+          <div class="panel-body">
+            <div class="remote-list" id="remoteReleasesList">
+              <div class="empty-box">暂无已发布文件或尚未连接服务器</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Tab 3: Connection & Settings -->
+    <main class="tab-view hidden" id="view-settings">
+      <section class="panel settings-panel">
+        <div class="panel-head">
+          <span>服务器与项目路径配置</span>
+          <span class="muted">本地加密保存</span>
+        </div>
+        <div class="panel-body settings-form">
+          <div class="field">
+            <label for="cfgServerUrl">接收端服务器地址</label>
+            <div class="field-row">
+              <input id="cfgServerUrl" class="input mono flex-1" placeholder="https://agent.qianxiang.site" />
+              <button type="button" class="btn btn-xs" id="btnPresetProd">线上 agent.qianxiang.site</button>
+              <button type="button" class="btn btn-xs" id="btnPresetLocal">本机 127.0.0.1:9550</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cfgAdminToken">管理口令（RELAY_ADMIN_TOKEN / admin-token.txt）</label>
+            <input id="cfgAdminToken" type="password" class="input mono" placeholder="输入服务端管理口令" />
+          </div>
+
+          <div class="field">
+            <label for="cfgProjectRoot">本地项目根目录（用于版本号同步与打包）</label>
+            <div class="field-row">
+              <input id="cfgProjectRoot" class="input mono flex-1" placeholder="D:\Projects\cdz-antihuman" />
+              <button type="button" class="btn" id="btnPickProjectRoot">浏览...</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field flex-1">
+              <label for="cfgPollSec">后台自动检查新报错间隔</label>
+              <select id="cfgPollSec" class="select">
+                <option value="15">每 15 秒</option>
+                <option value="30" selected>每 30 秒</option>
+                <option value="60">每 60 秒</option>
+                <option value="0">仅手动刷新</option>
+              </select>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="cfgNotifyEnabled" checked />
+              <span>收到新报错/反馈时弹出 Windows 桌面通知</span>
+            </label>
+          </div>
+
+          <div class="actions-end">
+            <span id="settingsTestStatus" class="muted"></span>
+            <button type="button" class="btn btn-primary" id="btnSaveAndTest">保存并测试连接</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastArea" class="toast-area"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

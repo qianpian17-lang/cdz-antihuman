@@ -1,0 +1,41 @@
+{
+  "name": "dsh-admin-console",
+  "productName": "DSH Console",
+  "version": "1.0.0",
+  "description": "DSH 发布与报错中心桌面端（管理更新包与接收内测报错/反馈）",
+  "main": "src/main.cjs",
+  "private": true,
+  "scripts": {
+    "dev": "electron .",
+    "dist:dir": "electron-builder --win dir --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "site.qianxiang.dshconsole",
+    "productName": "DSH Console",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "signAndEditExecutable": false
+    }
+  }
+}

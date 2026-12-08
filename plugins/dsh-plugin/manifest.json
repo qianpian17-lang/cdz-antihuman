@@ -1,0 +1,19 @@
+{
+  "id": "dsh",
+  "name": "DeepSeek Harness (DSH)",
+  "version": "1.2.0",
+  "minHostVersion": "1.0.0",
+  "adapterType": "full-agent",
+  "costTier": "high-value",
+  "entry": "index.js",
+  "description": "DeepSeek Harness 完整编程子分支实现（流式推理 + 工具调用 + 跨 Agent 上下文继承）",
+  "capabilities": [
+    "session.read",
+    "task.exec",
+    "workspace.read",
+    "workspace.write",
+    "shell.run",
+    "metrics.read",
+    "network.llm"
+  ]
+}

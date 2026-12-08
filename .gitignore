@@ -1,0 +1,35 @@
+# Local runtime data, personal API keys, SQLite session histories
+pc-ide/data/
+relay-server/data/
+admin-console/data/
+benchmark-runs/
+
+# Local machine & build tool configs
+android-client/local.properties
+android-client/.gradle/
+android-client/app/build/
+android-client/build/
+android-client/.idea/
+*.keystore
+*.jks
+
+# Dependencies & build outputs
+node_modules/
+*/node_modules/
+desktop-electron/dist/
+admin-console/dist/
+
+# Temporary, logs, DBs & local secrets
+.tmp/
+*/.tmp/
+*.log
+*.pem
+*.key
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+.env
+.env.*
+config.local.json
+GEMINI_TASK.md

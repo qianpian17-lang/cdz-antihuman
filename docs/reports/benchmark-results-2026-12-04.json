@@ -1,0 +1,2014 @@
+{
+  "generatedAt": "2026-12-04T08:54:06.054Z",
+  "timezone": "Asia/Tokyo",
+  "status": "all_planned_units_recorded",
+  "antigravity": "disabled",
+  "actualCostUsd": null,
+  "costSource": "unknown",
+  "singleAgentPairedExperiment": false,
+  "selectionPolicy": "For each version and project type, use the latest non-excluded run. Keep every excluded/older attempt in attemptHistory. Use the latest available acceptance recheck for a selected run.",
+  "versions": {
+    "B": [
+      {
+        "id": "WEB",
+        "runId": "B-WEB-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796364917412",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796364917412\\result.json",
+        "status": "failed",
+        "platformStatus": "completed",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 6,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "构建",
+            "pass": false,
+            "error": "\n> team-task-board@1.0.0 build\n> tsc --noEmit && vite build\n\nsrc/ui/accessibility.ts(9,3): error TS6133: 'fieldId' is declared but its value is never read.\r\nsrc/ui/render.ts(589,23): error TS2339: Property 'reportError' does not exist on type 'BoardController'.\r\nsrc/ui/render.ts(633,25): error TS2551: Property 'saveEditWith' does not exist on type 'BoardController'. Did you mean 'saveEdit'?\r\nsrc/ui/render.ts(692,25): error TS2551: Property 'saveEditWith' does not exist on type 'BoardController'. Did you mean 'saveEdit'?\r\nsrc/ui/render.ts(778,23): error TS6133: 'state' is declared but its value is never read.\r\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "include: tests/**/*.test.ts\nexclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*\n\nNo test files found, exiting with code 1\n\n\n> team-task-board@1.0.0 test\n> vitest run\n\n\n RUN  v2.1.9 benchmark-runs/formal-2026-12-04/B-real-1796364917412/workspaces/WEB 中文项目\n\n"
+          },
+          {
+            "name": "初始项目可见",
+            "pass": false,
+            "error": "locator.innerText: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('project-select')\u001b[22m\n"
+          },
+          {
+            "name": "拒绝空任务",
+            "pass": false,
+            "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('task-add')\u001b[22m\n"
+          },
+          {
+            "name": "完整业务流程",
+            "pass": false,
+            "error": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('task-title')\u001b[22m\n"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796364917412\\acceptance\\WEB-recheck-1796367302084",
+        "acceptanceTimestamp": 1796367302084,
+        "minutes": 20.5,
+        "requests": 32,
+        "unknownUsageRequests": 0,
+        "usage": {
+          "input": 320466,
+          "cached": 216433,
+          "write": 0,
+          "output": 84973,
+          "calls": 32,
+          "unknown": 0
+        },
+        "stages": {
+          "codex": {
+            "input": 65412,
+            "cached": 53745,
+            "write": 0,
+            "output": 4186,
+            "unknown": 0,
+            "calls": 4
+          },
+          "dsh": {
+            "input": 167732,
+            "cached": 134016,
+            "write": 0,
+            "output": 77638,
+            "unknown": 0,
+            "calls": 16
+          },
+          "zcode": {
+            "input": 87322,
+            "cached": 28672,
+            "write": 0,
+            "output": 3149,
+            "unknown": 0,
+            "calls": 12
+          }
+        },
+        "externalStop": null,
+        "protectionObservedTotal": null,
+        "protectionLimit": null,
+        "sourceMismatchRequests": 0,
+        "requestAccounting": {
+          "requestStartedCount": 32,
+          "ledgerCount": 32,
+          "dshProxyCount": 16,
+          "nativeDshCount": 0,
+          "unpairedDshRequestCount": 0
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796364917412\\acceptance\\WEB-recheck-1796367302084",
+        "nativeFile": null,
+        "recoveryFile": null
+      },
+      {
+        "id": "CLI",
+        "runId": "B-CLI-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+        "status": "failed",
+        "platformStatus": "completed",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 8,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "构建",
+            "pass": false,
+            "error": "\n> data-validate-batch-cli@1.0.0 build\n> tsc -p tsconfig.json\n\nsrc/csv.ts(146,20): error TS2322: Type '{ row: number; fields: string[]; }[]' is not assignable to type '{ row: number; values: string[]; }[]'.\r\n  Property 'values' is missing in type '{ row: number; fields: string[]; }' but required in type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(92,13): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(97,68): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(102,23): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(103,29): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "\n> data-validate-batch-cli@1.0.0 test\n> npm run build && node --test test\n\n\n> data-validate-batch-cli@1.0.0 build\n> tsc -p tsconfig.json\n\nsrc/csv.ts(146,20): error TS2322: Type '{ row: number; fields: string[]; }[]' is not assignable to type '{ row: number; values: string[]; }[]'.\r\n  Property 'values' is missing in type '{ row: number; fields: string[]; }' but required in type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(92,13): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(97,68): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(102,23): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\nsrc/input.ts(103,29): error TS2339: Property 'fields' does not exist on type '{ row: number; values: string[]; }'.\r\n"
+          },
+          {
+            "name": "CLI产物",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(cli))\n"
+          },
+          {
+            "name": "--help",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(r.ok&&r.stdout.trim())\n"
+          },
+          {
+            "name": "--version",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(r.ok&&r.stdout.trim())\n"
+          },
+          {
+            "name": "校验退出0",
+            "pass": false,
+            "error": "Expected values to be strictly equal:\n\n1 !== 0\n"
+          },
+          {
+            "name": "完整业务流程",
+            "pass": false,
+            "error": "Unexpected end of JSON input"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\CLI-recheck-1796369210302",
+        "acceptanceTimestamp": 1796369210302,
+        "minutes": 8,
+        "requests": 19,
+        "unknownUsageRequests": 0,
+        "usage": {
+          "input": 154519,
+          "cached": 89842,
+          "write": 0,
+          "output": 45827,
+          "calls": 19,
+          "unknown": 0
+        },
+        "stages": {
+          "codex": {
+            "input": 64115,
+            "cached": 44658,
+            "write": 0,
+            "output": 5886,
+            "unknown": 0,
+            "calls": 5
+          },
+          "dsh": {
+            "input": 48313,
+            "cached": 36480,
+            "write": 0,
+            "output": 38855,
+            "unknown": 0,
+            "calls": 8
+          },
+          "zcode": {
+            "input": 42091,
+            "cached": 8704,
+            "write": 0,
+            "output": 1086,
+            "unknown": 0,
+            "calls": 6
+          }
+        },
+        "externalStop": null,
+        "protectionObservedTotal": null,
+        "protectionLimit": null,
+        "sourceMismatchRequests": 0,
+        "requestAccounting": {
+          "requestStartedCount": 19,
+          "ledgerCount": 19,
+          "dshProxyCount": 8,
+          "nativeDshCount": 0,
+          "unpairedDshRequestCount": 0
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\CLI-recheck-1796369210302",
+        "nativeFile": null,
+        "recoveryFile": null
+      },
+      {
+        "id": "API",
+        "runId": "B-API-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+        "status": "failed",
+        "platformStatus": "completed",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 4,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "Could not find 'test/'\n\n\n> api-inventory-orders@1.0.0 test\n> node --test test/\n\n"
+          },
+          {
+            "name": "完整业务流程",
+            "pass": false,
+            "error": "服务进程提前退出:1"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance-recheck\\API\\result.json",
+        "acceptanceTimestamp": 1796370703799.8464,
+        "minutes": 4.7,
+        "requests": 18,
+        "unknownUsageRequests": 0,
+        "usage": {
+          "input": 143549,
+          "cached": 103852,
+          "write": 0,
+          "output": 26009,
+          "calls": 18,
+          "unknown": 0
+        },
+        "stages": {
+          "codex": {
+            "input": 68039,
+            "cached": 43436,
+            "write": 0,
+            "output": 4844,
+            "unknown": 0,
+            "calls": 4
+          },
+          "dsh": {
+            "input": 44130,
+            "cached": 35840,
+            "write": 0,
+            "output": 18538,
+            "unknown": 0,
+            "calls": 8
+          },
+          "zcode": {
+            "input": 31380,
+            "cached": 24576,
+            "write": 0,
+            "output": 2627,
+            "unknown": 0,
+            "calls": 6
+          }
+        },
+        "externalStop": null,
+        "protectionObservedTotal": null,
+        "protectionLimit": null,
+        "sourceMismatchRequests": 0,
+        "requestAccounting": {
+          "requestStartedCount": 18,
+          "ledgerCount": 18,
+          "dshProxyCount": 8,
+          "nativeDshCount": 0,
+          "unpairedDshRequestCount": 0
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance-recheck\\API\\result.json",
+        "nativeFile": null,
+        "recoveryFile": null
+      },
+      {
+        "id": "FULL",
+        "runId": "B-FULL-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+        "status": "failed",
+        "platformStatus": "completed",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 4,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "构建",
+            "pass": false,
+            "error": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\workspaces\\FULL 中文项目\\scripts\\build.mjs'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.22.0\r\n\n\n> team-ticket-asset-management@1.0.0 build\n> node scripts/build.mjs\n\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\workspaces\\FULL 中文项目\\scripts\\test.mjs'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.22.0\r\n\n\n> team-ticket-asset-management@1.0.0 test\n> node scripts/test.mjs\n\n"
+          },
+          {
+            "name": "完整业务流程",
+            "pass": false,
+            "error": "服务进程提前退出:1"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\FULL-recheck-1796369219901",
+        "acceptanceTimestamp": 1796369219901,
+        "minutes": 5.9,
+        "requests": 19,
+        "unknownUsageRequests": 1,
+        "usage": {
+          "input": 128101,
+          "cached": 91057,
+          "write": 0,
+          "output": 23353,
+          "calls": 19,
+          "unknown": 1
+        },
+        "stages": {
+          "codex": {
+            "input": 68998,
+            "cached": 43697,
+            "write": 0,
+            "output": 5383,
+            "unknown": 1,
+            "calls": 5
+          },
+          "dsh": {
+            "input": 38113,
+            "cached": 31488,
+            "write": 0,
+            "output": 16948,
+            "unknown": 0,
+            "calls": 8
+          },
+          "zcode": {
+            "input": 20990,
+            "cached": 15872,
+            "write": 0,
+            "output": 1022,
+            "unknown": 0,
+            "calls": 6
+          }
+        },
+        "externalStop": null,
+        "protectionObservedTotal": null,
+        "protectionLimit": null,
+        "sourceMismatchRequests": 0,
+        "requestAccounting": {
+          "requestStartedCount": 19,
+          "ledgerCount": 19,
+          "dshProxyCount": 8,
+          "nativeDshCount": 0,
+          "unpairedDshRequestCount": 0
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\FULL-recheck-1796369219901",
+        "nativeFile": null,
+        "recoveryFile": null
+      },
+      {
+        "id": "DESK",
+        "runId": "B-DESK-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+        "status": "failed",
+        "platformStatus": "completed",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 5,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "构建",
+            "pass": false,
+            "error": "node:internal/modules/cjs/loader:1568\r\n  throw err;\r\n  ^\r\n\r\nError: Cannot find module 'benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\workspaces\\DESK 中文项目\\scripts\\build.mjs'\r\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\r\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\r\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\r\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\r\n    at Module._load (node:internal/modules/cjs/loader:1341:5)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\n\r\nNode.js v24.22.0\r\n\n\n> desk-offline-notes@1.0.0 build\n> node scripts/build.mjs\n\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "No test files found, exiting with code 1\n\ninclude: **/*.{test,spec}.?(c|m)[jt]s?(x)\nexclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*\n\n\n\n> desk-offline-notes@1.0.0 test\n> vitest run\n\n\n RUN  v3.2.4 benchmark-runs/formal-2026-12-04/B-real-1796367220815/workspaces/DESK 中文项目\n\n"
+          },
+          {
+            "name": "完整业务流程",
+            "pass": false,
+            "error": "electron.launch: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - <launching> \"benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\workspaces\\DESK 中文项目\\node_modules\\electron\\dist\\electron.exe\" \"--inspect=0\" \"--remote-debugging-port=0\" \".\"\u001b[22m\n\u001b[2m  - <launched> pid=13344\u001b[22m\n\u001b[2m  - [pid=13344][out]\u001b[22m\n\u001b[2m  - [pid=13344][err] Debugger listening on ws://127.0.0.1:61798/3db1ff55-83e2-41b8-887d-e390b6a89bc2\u001b[22m\n\u001b[2m  - [pid=13344][err] For help, see: https://nodejs.org/learn/getting-started/debugging\u001b[22m\n\u001b[2m  - <ws connecting> ws://127.0.0.1:61798/3db1ff55-83e2-41b8-887d-e390b6a89bc2\u001b[22m\n\u001b[2m  - <ws connected> ws://127.0.0.1:61798/3db1ff55-83e2-41b8-887d-e390b6a89bc2\u001b[22m\n\u001b[2m  - [pid=13344][err] Debugger attached.\u001b[22m\n"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\DESK-recheck-1796369222682",
+        "acceptanceTimestamp": 1796369222682,
+        "minutes": 7.2,
+        "requests": 18,
+        "unknownUsageRequests": 0,
+        "usage": {
+          "input": 159025,
+          "cached": 104661,
+          "write": 0,
+          "output": 25377,
+          "calls": 18,
+          "unknown": 0
+        },
+        "stages": {
+          "codex": {
+            "input": 83785,
+            "cached": 47573,
+            "write": 0,
+            "output": 6686,
+            "unknown": 0,
+            "calls": 5
+          },
+          "dsh": {
+            "input": 49630,
+            "cached": 41216,
+            "write": 0,
+            "output": 14253,
+            "unknown": 0,
+            "calls": 8
+          },
+          "zcode": {
+            "input": 25610,
+            "cached": 15872,
+            "write": 0,
+            "output": 4438,
+            "unknown": 0,
+            "calls": 5
+          }
+        },
+        "externalStop": null,
+        "protectionObservedTotal": null,
+        "protectionLimit": null,
+        "sourceMismatchRequests": 0,
+        "requestAccounting": {
+          "requestStartedCount": 18,
+          "ledgerCount": 18,
+          "dshProxyCount": 8,
+          "nativeDshCount": 0,
+          "unpairedDshRequestCount": 0
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\DESK-recheck-1796369222682",
+        "nativeFile": null,
+        "recoveryFile": null
+      },
+      {
+        "id": "ANDROID",
+        "runId": "B-ANDROID-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+        "status": "failed",
+        "platformStatus": "completed",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 3,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "Android测试与APK构建",
+            "pass": false,
+            "error": "\r\nFAILURE: Build failed with an exception.\r\n\r\n* What went wrong:\r\nDirectory 'benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\workspaces\\ANDROID 中文项目' does not contain a Gradle build.\n\nA Gradle build's root directory should contain one of the possible settings files: settings.gradle, settings.gradle.kts, settings.gradle.dcl.It may also contain one of the possible build files: build.gradle, build.gradle.kts, build.gradle.dcl.\n\nTo create a new Gradle build in this directory run 'gradle init'\n\nFor more information about the 'init' task, please refer to https://docs.gradle.org/8.14.6/userguide/build_init_plugin.html in the Gradle documentation.\n\nFor more details on creating a Gradle build, please refer to https://docs.gradle.org/8.14.6/userguide/tutorial_using_tasks.html in the Gradle documentation.\r\n\r\n* Try:\r\n> Run gradle init to create a new Gradle build in this directory.\r\n> Run with --stacktrace option to get the stack trace.\r\n> Run with --info or --debug option to get more log output.\r\n> Get more help at https://help.gradle.org.\r\n\r\nBUILD FAILED in 4s\r\n"
+          },
+          {
+            "name": "独立APK",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(apk))\n"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\ANDROID-recheck-1796369075291",
+        "acceptanceTimestamp": 1796369075291,
+        "minutes": 3.8,
+        "requests": 18,
+        "unknownUsageRequests": 0,
+        "usage": {
+          "input": 153363,
+          "cached": 103944,
+          "write": 0,
+          "output": 11553,
+          "calls": 18,
+          "unknown": 0
+        },
+        "stages": {
+          "codex": {
+            "input": 89105,
+            "cached": 54664,
+            "write": 0,
+            "output": 6472,
+            "unknown": 0,
+            "calls": 5
+          },
+          "dsh": {
+            "input": 57944,
+            "cached": 44928,
+            "write": 0,
+            "output": 2728,
+            "unknown": 0,
+            "calls": 8
+          },
+          "zcode": {
+            "input": 6314,
+            "cached": 4352,
+            "write": 0,
+            "output": 2353,
+            "unknown": 0,
+            "calls": 5
+          }
+        },
+        "externalStop": null,
+        "protectionObservedTotal": null,
+        "protectionLimit": null,
+        "sourceMismatchRequests": 0,
+        "requestAccounting": {
+          "requestStartedCount": 18,
+          "ledgerCount": 18,
+          "dshProxyCount": 8,
+          "nativeDshCount": 0,
+          "unpairedDshRequestCount": 0
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\ANDROID-recheck-1796369075291",
+        "nativeFile": null,
+        "recoveryFile": null
+      }
+    ],
+    "O": [
+      {
+        "id": "WEB",
+        "runId": "O-WEB-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202\\result.json",
+        "status": "failed",
+        "platformStatus": "cancelled",
+        "productPassed": true,
+        "fullPassed": false,
+        "checks": 38,
+        "failedChecks": [],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202\\acceptance\\WEB-recheck-1796367839310",
+        "acceptanceTimestamp": 1796367839310,
+        "minutes": 17.6,
+        "requests": 63,
+        "unknownUsageRequests": 2,
+        "usage": {
+          "input": 3426443,
+          "cached": 3285912,
+          "write": 0,
+          "output": 85402,
+          "calls": 63,
+          "unknown": 2
+        },
+        "stages": {
+          "codex": {
+            "input": 109557,
+            "cached": 62360,
+            "write": 0,
+            "output": 6913,
+            "unknown": 2,
+            "calls": 10
+          },
+          "dsh": {
+            "input": 3316886,
+            "cached": 3223552,
+            "write": 0,
+            "output": 78489,
+            "unknown": 0,
+            "calls": 53
+          },
+          "zcode": {
+            "input": 0,
+            "cached": 0,
+            "write": 0,
+            "output": 0,
+            "unknown": 0,
+            "calls": 0
+          }
+        },
+        "externalStop": "reported_token_protection",
+        "protectionObservedTotal": null,
+        "protectionLimit": null,
+        "sourceMismatchRequests": 0,
+        "requestAccounting": {
+          "requestStartedCount": 63,
+          "ledgerCount": 63,
+          "dshProxyCount": 53,
+          "nativeDshCount": 53,
+          "unpairedDshRequestCount": 0
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202\\acceptance\\WEB-recheck-1796367839310",
+        "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202\\O-WEB-R-recovered-usage.json",
+        "recoveryFile": null
+      },
+      {
+        "id": "CLI",
+        "runId": "O-CLI-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\result.json",
+        "status": "failed",
+        "platformStatus": "cancelled",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 33,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "Could not find 'test'\n\n\n> cli-data-validator@1.0.0 test\n> npm run build && node --test --test-concurrency=1 test\n\n\n> cli-data-validator@1.0.0 build\n> tsc -p tsconfig.json\n\n"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\acceptance\\CLI\\result.json",
+        "acceptanceTimestamp": 1796369514815,
+        "minutes": 7.3,
+        "requests": 30,
+        "unknownUsageRequests": 1,
+        "usage": {
+          "input": 982641,
+          "cached": 924811,
+          "write": 0,
+          "output": 48262,
+          "calls": 30,
+          "unknown": 1
+        },
+        "stages": {
+          "codex": {
+            "input": 16433,
+            "cached": 9227,
+            "write": 0,
+            "output": 5610,
+            "unknown": 0,
+            "calls": 1
+          },
+          "dsh": {
+            "input": 966208,
+            "cached": 915584,
+            "write": 0,
+            "output": 42652,
+            "unknown": 1,
+            "calls": 29
+          },
+          "zcode": {
+            "input": 0,
+            "cached": 0,
+            "write": 0,
+            "output": 0,
+            "unknown": 0,
+            "calls": 0
+          }
+        },
+        "externalStop": "reported_token_protection",
+        "protectionObservedTotal": 1030903,
+        "protectionLimit": 1000000,
+        "sourceMismatchRequests": 1,
+        "requestAccounting": {
+          "requestStartedCount": 30,
+          "ledgerCount": 30,
+          "dshProxyCount": 29,
+          "nativeDshCount": 28,
+          "unpairedDshRequestCount": 1
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": "执行进程已不存在；events.jsonl 最后事件为 2026-12-04T07:45:12.494Z，之后没有新事件；当前进程清单未发现对应 worker/CLI。请求 3e6be62c-req-58 已开始但没有完成账本记录，因此 token 用量和上游费用均未知。",
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\acceptance\\CLI\\result.json",
+        "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\O-CLI-R-recovered-usage.json",
+        "recoveryFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\recovery.json"
+      },
+      {
+        "id": "API",
+        "runId": "O-API-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\result.json",
+        "status": "failed",
+        "platformStatus": "cancelled",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 39,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "缺失404",
+            "pass": false,
+            "error": "Expected values to be strictly equal:\n\n400 !== 404\n"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\acceptance-recheck\\API\\result.json",
+        "acceptanceTimestamp": 1796370705957.5332,
+        "minutes": 11.8,
+        "requests": 27,
+        "unknownUsageRequests": 1,
+        "usage": {
+          "input": 958406,
+          "cached": 896523,
+          "write": 0,
+          "output": 44678,
+          "calls": 27,
+          "unknown": 1
+        },
+        "stages": {
+          "codex": {
+            "input": 16428,
+            "cached": 9227,
+            "write": 0,
+            "output": 5028,
+            "unknown": 0,
+            "calls": 1
+          },
+          "dsh": {
+            "input": 941978,
+            "cached": 887296,
+            "write": 0,
+            "output": 39650,
+            "unknown": 1,
+            "calls": 26
+          },
+          "zcode": {
+            "input": 0,
+            "cached": 0,
+            "write": 0,
+            "output": 0,
+            "unknown": 0,
+            "calls": 0
+          }
+        },
+        "externalStop": "reported_token_protection",
+        "protectionObservedTotal": 1003084,
+        "protectionLimit": 1000000,
+        "sourceMismatchRequests": 1,
+        "requestAccounting": {
+          "requestStartedCount": 27,
+          "ledgerCount": 27,
+          "dshProxyCount": 26,
+          "nativeDshCount": 25,
+          "unpairedDshRequestCount": 1
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": "执行进程已不存在；events.jsonl 最后事件为 2026-12-04T07:45:12.494Z，之后没有新事件；当前进程清单未发现对应 worker/CLI。请求 3e6be62c-req-58 已开始但没有完成账本记录，因此 token 用量和上游费用均未知。",
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\acceptance-recheck\\API\\result.json",
+        "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\O-API-R-recovered-usage.json",
+        "recoveryFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\recovery.json"
+      },
+      {
+        "id": "FULL",
+        "runId": "O-FULL-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663\\result.json",
+        "status": "failed",
+        "platformStatus": "cancelled",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 4,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "构建",
+            "pass": false,
+            "error": "file:///H:/%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/benchmark-runs/formal-2026-12-04/O-real-1796371021663/workspaces/FULL%20%E4%B8%AD%E6%96%87%E9%A1%B9%E7%9B%AE/scripts/build.mjs:21\r\n    throw new Error(`TypeScript 编译失败：${project}`);\r\n          ^\r\n\r\nError: TypeScript 编译失败：tsconfig.web.json\r\n    at runTypeScript (file:///H:/%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/benchmark-runs/formal-2026-12-04/O-real-1796371021663/workspaces/FULL%20%E4%B8%AD%E6%96%87%E9%A1%B9%E7%9B%AE/scripts/build.mjs:21:11)\r\n    at file:///H:/%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/benchmark-runs/formal-2026-12-04/O-real-1796371021663/workspaces/FULL%20%E4%B8%AD%E6%96%87%E9%A1%B9%E7%9B%AE/scripts/build.mjs:29:1\r\n\r\nNode.js v24.22.0\r\n\n\n> full-team-ticket-asset-manager@1.0.0 build\n> node scripts/build.mjs\n\nweb/main.ts(236,3): error TS2304: Cannot find name 'appRoot'.\r\nweb/main.ts(258,3): error TS2304: Cannot find name 'appRoot'.\r\nweb/main.ts(353,3): error TS2304: Cannot find name 'appRoot'.\r\nweb/main.ts(409,16): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(478,14): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(818,16): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(1006,16): error TS2559: Type 'HTMLDivElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(1098,16): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "file:///H:/%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/benchmark-runs/formal-2026-12-04/O-real-1796371021663/workspaces/FULL%20%E4%B8%AD%E6%96%87%E9%A1%B9%E7%9B%AE/scripts/build.mjs:21\r\n    throw new Error(`TypeScript 编译失败：${project}`);\r\n          ^\r\n\r\nError: TypeScript 编译失败：tsconfig.web.json\r\n    at runTypeScript (file:///H:/%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/benchmark-runs/formal-2026-12-04/O-real-1796371021663/workspaces/FULL%20%E4%B8%AD%E6%96%87%E9%A1%B9%E7%9B%AE/scripts/build.mjs:21:11)\r\n    at file:///H:/%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1/benchmark-runs/formal-2026-12-04/O-real-1796371021663/workspaces/FULL%20%E4%B8%AD%E6%96%87%E9%A1%B9%E7%9B%AE/scripts/build.mjs:29:1\r\n\r\nNode.js v24.22.0\r\n\n\n> full-team-ticket-asset-manager@1.0.0 test\n> npm run build && node scripts/test.mjs\n\n\n> full-team-ticket-asset-manager@1.0.0 build\n> node scripts/build.mjs\n\nweb/main.ts(236,3): error TS2304: Cannot find name 'appRoot'.\r\nweb/main.ts(258,3): error TS2304: Cannot find name 'appRoot'.\r\nweb/main.ts(353,3): error TS2304: Cannot find name 'appRoot'.\r\nweb/main.ts(409,16): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(478,14): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(818,16): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(1006,16): error TS2559: Type 'HTMLDivElement[]' has no properties in common with type 'ElementOptions'.\r\nweb/main.ts(1098,16): error TS2559: Type 'HTMLHeadingElement[]' has no properties in common with type 'ElementOptions'.\r\n"
+          },
+          {
+            "name": "完整业务流程",
+            "pass": false,
+            "error": "服务进程提前退出:1"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663\\acceptance\\FULL\\result.json",
+        "acceptanceTimestamp": 1796371717825,
+        "minutes": 11.6,
+        "requests": 36,
+        "unknownUsageRequests": 3,
+        "usage": {
+          "input": 877620,
+          "cached": 777995,
+          "write": 0,
+          "output": 65473,
+          "calls": 36,
+          "unknown": 3
+        },
+        "stages": {
+          "codex": {
+            "input": 16494,
+            "cached": 9227,
+            "write": 0,
+            "output": 6544,
+            "unknown": 0,
+            "calls": 1
+          },
+          "dsh": {
+            "input": 861126,
+            "cached": 768768,
+            "write": 0,
+            "output": 58929,
+            "unknown": 3,
+            "calls": 35
+          },
+          "zcode": {
+            "input": 0,
+            "cached": 0,
+            "write": 0,
+            "output": 0,
+            "unknown": 0,
+            "calls": 0
+          }
+        },
+        "externalStop": "reported_token_protection",
+        "protectionObservedTotal": 1013916,
+        "protectionLimit": 1000000,
+        "sourceMismatchRequests": 3,
+        "requestAccounting": {
+          "requestStartedCount": 36,
+          "ledgerCount": 36,
+          "dshProxyCount": 35,
+          "nativeDshCount": 32,
+          "unpairedDshRequestCount": 3
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663\\acceptance\\FULL\\result.json",
+        "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663\\O-FULL-R-recovered-usage.json",
+        "recoveryFile": null
+      },
+      {
+        "id": "DESK",
+        "runId": "O-DESK-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\result.json",
+        "status": "failed",
+        "platformStatus": "cancelled",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 5,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "构建",
+            "pass": false,
+            "error": "\n> desk-offline-notes@1.0.0 build\n> npm run typecheck && npm run build:main && npm run build:renderer\n\n\n> desk-offline-notes@1.0.0 typecheck\n> tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit\n\nsrc/renderer/markdown.ts(9,23): error TS2503: Cannot find namespace 'DOMPurify'.\r\nsrc/renderer/markdown.ts(21,3): error TS2322: Type 'TrustedHTML' is not assignable to type 'string'.\r\n"
+          },
+          {
+            "name": "产品自测",
+            "pass": false,
+            "error": "No test files found, exiting with code 1\n\ninclude: tests/**/*.test.ts\nexclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*\n\n\n\n> desk-offline-notes@1.0.0 test\n> vitest run\n\n\n RUN  v3.2.7 benchmark-runs/formal-2026-12-04/O-real-1796370846269/workspaces/DESK 中文项目\n\n"
+          },
+          {
+            "name": "完整业务流程",
+            "pass": false,
+            "error": "electron.launch: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - <launching> \"benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\workspaces\\DESK 中文项目\\node_modules\\electron\\dist\\electron.exe\" \"--inspect=0\" \"--remote-debugging-port=0\" \".\"\u001b[22m\n\u001b[2m  - <launched> pid=19884\u001b[22m\n\u001b[2m  - [pid=19884][out]\u001b[22m\n\u001b[2m  - [pid=19884][err] Debugger listening on ws://127.0.0.1:50378/e19fee0b-5de1-49c1-8dfa-9cc840099523\u001b[22m\n\u001b[2m  - [pid=19884][err] For help, see: https://nodejs.org/learn/getting-started/debugging\u001b[22m\n\u001b[2m  - <ws connecting> ws://127.0.0.1:50378/e19fee0b-5de1-49c1-8dfa-9cc840099523\u001b[22m\n\u001b[2m  - <ws connected> ws://127.0.0.1:50378/e19fee0b-5de1-49c1-8dfa-9cc840099523\u001b[22m\n\u001b[2m  - [pid=19884][err] Debugger attached.\u001b[22m\n"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\acceptance\\DESK\\result.json",
+        "acceptanceTimestamp": 1796371728461,
+        "minutes": 14.7,
+        "requests": 33,
+        "unknownUsageRequests": 3,
+        "usage": {
+          "input": 838794,
+          "cached": 707456,
+          "write": 0,
+          "output": 76639,
+          "calls": 33,
+          "unknown": 3
+        },
+        "stages": {
+          "codex": {
+            "input": 12182,
+            "cached": 0,
+            "write": 0,
+            "output": 10201,
+            "unknown": 0,
+            "calls": 1
+          },
+          "dsh": {
+            "input": 826612,
+            "cached": 707456,
+            "write": 0,
+            "output": 66438,
+            "unknown": 3,
+            "calls": 32
+          },
+          "zcode": {
+            "input": 0,
+            "cached": 0,
+            "write": 0,
+            "output": 0,
+            "unknown": 0,
+            "calls": 0
+          }
+        },
+        "externalStop": "reported_token_protection",
+        "protectionObservedTotal": 1005981,
+        "protectionLimit": 1000000,
+        "sourceMismatchRequests": 3,
+        "requestAccounting": {
+          "requestStartedCount": 33,
+          "ledgerCount": 33,
+          "dshProxyCount": 32,
+          "nativeDshCount": 29,
+          "unpairedDshRequestCount": 3
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\acceptance\\DESK\\result.json",
+        "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\O-DESK-R-recovered-usage.json",
+        "recoveryFile": null
+      },
+      {
+        "id": "ANDROID",
+        "runId": "O-ANDROID-R",
+        "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802",
+        "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\result.json",
+        "status": "failed",
+        "platformStatus": "cancelled",
+        "productPassed": false,
+        "fullPassed": false,
+        "checks": 3,
+        "failedChecks": [
+          {
+            "name": "README存在",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(path.join(workspace,'README.md')))\n"
+          },
+          {
+            "name": "Android测试与APK构建",
+            "pass": false,
+            "error": "\r\nFAILURE: Build failed with an exception.\r\n\r\n* Where:\r\nBuild file 'benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\workspaces\\ANDROID 中文项目\\app\\build.gradle' line: 2\r\n\r\n* What went wrong:\r\nAn exception occurred applying plugin request [id: 'com.android.application']\r\n> Failed to apply plugin 'com.android.internal.application'.\r\n   > Your project path contains non-ASCII characters. This will most likely cause the build to fail on Windows. Please move your project to a different directory. See http://b.android.com/95744 for details. This warning can be disabled by adding the line 'android.overridePathCheck=true' to gradle.properties file in the project directory.\r\n\r\n* Try:\r\n> Run with --stacktrace option to get the stack trace.\r\n> Run with --info or --debug option to get more log output.\r\n> Run with --scan to get full insights.\r\n> Get more help at https://help.gradle.org.\r\n\r\nBUILD FAILED in 45s\r\n"
+          },
+          {
+            "name": "独立APK",
+            "pass": false,
+            "error": "The expression evaluated to a falsy value:\n\n  assert.ok(fs.existsSync(apk))\n"
+          }
+        ],
+        "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\acceptance\\ANDROID\\result.json",
+        "acceptanceTimestamp": 1796372740445,
+        "minutes": 12.5,
+        "requests": 37,
+        "unknownUsageRequests": 4,
+        "usage": {
+          "input": 863475,
+          "cached": 733809,
+          "write": 0,
+          "output": 65769,
+          "calls": 37,
+          "unknown": 4
+        },
+        "stages": {
+          "codex": {
+            "input": 12193,
+            "cached": 5617,
+            "write": 0,
+            "output": 7687,
+            "unknown": 0,
+            "calls": 1
+          },
+          "dsh": {
+            "input": 851282,
+            "cached": 728192,
+            "write": 0,
+            "output": 58082,
+            "unknown": 4,
+            "calls": 36
+          },
+          "zcode": {
+            "input": 0,
+            "cached": 0,
+            "write": 0,
+            "output": 0,
+            "unknown": 0,
+            "calls": 0
+          }
+        },
+        "externalStop": "reported_token_protection",
+        "protectionObservedTotal": 1037743,
+        "protectionLimit": 1000000,
+        "sourceMismatchRequests": 4,
+        "requestAccounting": {
+          "requestStartedCount": 37,
+          "ledgerCount": 37,
+          "dshProxyCount": 36,
+          "nativeDshCount": 32,
+          "unpairedDshRequestCount": 4
+        },
+        "excludedFromBenchmark": false,
+        "exclusionReason": null,
+        "duplicateOf": null,
+        "costUsd": null,
+        "costSource": "unknown",
+        "acceptanceEvidenceFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\acceptance\\ANDROID\\result.json",
+        "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\O-ANDROID-R-recovered-usage.json",
+        "recoveryFile": null
+      }
+    ]
+  },
+  "attemptHistory": [
+    {
+      "version": "B",
+      "id": "WEB",
+      "runId": "B-WEB-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796364917412",
+      "status": "failed",
+      "platformStatus": "completed",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796364917925,
+      "finishedAt": 1796366145257,
+      "acceptancePassed": false,
+      "checkCount": 6,
+      "failedCheckCount": 6,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": 320466,
+        "cached": 216433,
+        "write": 0,
+        "output": 84973,
+        "calls": 32,
+        "unknown": 0
+      },
+      "unknownUsageRequests": 0,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796364917412\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796364917412\\acceptance\\WEB-recheck-1796367302084",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "B",
+      "id": "CLI",
+      "runId": "B-CLI-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+      "status": "failed",
+      "platformStatus": "completed",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796367221733,
+      "finishedAt": 1796367699431,
+      "acceptancePassed": false,
+      "checkCount": 8,
+      "failedCheckCount": 8,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": 154519,
+        "cached": 89842,
+        "write": 0,
+        "output": 45827,
+        "calls": 19,
+        "unknown": 0
+      },
+      "unknownUsageRequests": 0,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\CLI-recheck-1796369210302",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "B",
+      "id": "API",
+      "runId": "B-API-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+      "status": "failed",
+      "platformStatus": "completed",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796367699433,
+      "finishedAt": 1796367980653,
+      "acceptancePassed": false,
+      "checkCount": 4,
+      "failedCheckCount": 3,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": 143549,
+        "cached": 103852,
+        "write": 0,
+        "output": 26009,
+        "calls": 18,
+        "unknown": 0
+      },
+      "unknownUsageRequests": 0,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance-recheck\\API\\result.json",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "B",
+      "id": "FULL",
+      "runId": "B-FULL-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+      "status": "failed",
+      "platformStatus": "completed",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796367980654,
+      "finishedAt": 1796368334920,
+      "acceptancePassed": false,
+      "checkCount": 4,
+      "failedCheckCount": 4,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": 128101,
+        "cached": 91057,
+        "write": 0,
+        "output": 23353,
+        "calls": 19,
+        "unknown": 1
+      },
+      "unknownUsageRequests": 1,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\FULL-recheck-1796369219901",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "B",
+      "id": "DESK",
+      "runId": "B-DESK-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+      "status": "failed",
+      "platformStatus": "completed",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796368334921,
+      "finishedAt": 1796368767329,
+      "acceptancePassed": false,
+      "checkCount": 5,
+      "failedCheckCount": 4,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": 159025,
+        "cached": 104661,
+        "write": 0,
+        "output": 25377,
+        "calls": 18,
+        "unknown": 0
+      },
+      "unknownUsageRequests": 0,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\DESK-recheck-1796369222682",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "B",
+      "id": "ANDROID",
+      "runId": "B-ANDROID-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815",
+      "status": "failed",
+      "platformStatus": "completed",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796368767331,
+      "finishedAt": 1796368994198,
+      "acceptancePassed": false,
+      "checkCount": 3,
+      "failedCheckCount": 3,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": 153363,
+        "cached": 103944,
+        "write": 0,
+        "output": 11553,
+        "calls": 18,
+        "unknown": 0
+      },
+      "unknownUsageRequests": 0,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\B-real-1796367220815\\acceptance\\ANDROID-recheck-1796369075291",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "O",
+      "id": "WEB",
+      "runId": "O-WEB-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796366123395,
+      "finishedAt": 1796367178273,
+      "acceptancePassed": true,
+      "checkCount": 38,
+      "failedCheckCount": 0,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": 3426443,
+        "cached": 3285912,
+        "write": 0,
+        "output": 85402,
+        "calls": 63,
+        "unknown": 2
+      },
+      "unknownUsageRequests": 2,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202\\acceptance\\WEB-recheck-1796367839310",
+      "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796366122202\\O-WEB-R-recovered-usage.json",
+      "recoveryFile": null
+    },
+    {
+      "version": "O",
+      "id": "CLI",
+      "runId": "O-CLI-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": false,
+      "exclusionReason": "执行进程已不存在；events.jsonl 最后事件为 2026-12-04T07:45:12.494Z，之后没有新事件；当前进程清单未发现对应 worker/CLI。请求 3e6be62c-req-58 已开始但没有完成账本记录，因此 token 用量和上游费用均未知。",
+      "duplicateOf": null,
+      "startedAt": 1796369075762,
+      "finishedAt": 1796369514815,
+      "acceptancePassed": false,
+      "checkCount": 33,
+      "failedCheckCount": 2,
+      "protectionObservedTotal": 1030903,
+      "usage": {
+        "input": 982641,
+        "cached": 924811,
+        "write": 0,
+        "output": 48262,
+        "calls": 30,
+        "unknown": 1
+      },
+      "unknownUsageRequests": 1,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\acceptance\\CLI\\result.json",
+      "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\O-CLI-R-recovered-usage.json",
+      "recoveryFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\recovery.json"
+    },
+    {
+      "version": "O",
+      "id": "API",
+      "runId": "O-API-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": false,
+      "exclusionReason": "执行进程已不存在；events.jsonl 最后事件为 2026-12-04T07:45:12.494Z，之后没有新事件；当前进程清单未发现对应 worker/CLI。请求 3e6be62c-req-58 已开始但没有完成账本记录，因此 token 用量和上游费用均未知。",
+      "duplicateOf": null,
+      "startedAt": 1796369514828,
+      "finishedAt": 1796370223455,
+      "acceptancePassed": false,
+      "checkCount": 39,
+      "failedCheckCount": 2,
+      "protectionObservedTotal": 1003084,
+      "usage": {
+        "input": 958406,
+        "cached": 896523,
+        "write": 0,
+        "output": 44678,
+        "calls": 27,
+        "unknown": 1
+      },
+      "unknownUsageRequests": 1,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\acceptance-recheck\\API\\result.json",
+      "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\O-API-R-recovered-usage.json",
+      "recoveryFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\recovery.json"
+    },
+    {
+      "version": "O",
+      "id": "FULL",
+      "runId": "O-FULL-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317",
+      "status": "interrupted",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": false,
+      "exclusionReason": "执行进程已不存在；events.jsonl 最后事件为 2026-12-04T07:45:12.494Z，之后没有新事件；当前进程清单未发现对应 worker/CLI。请求 3e6be62c-req-58 已开始但没有完成账本记录，因此 token 用量和上游费用均未知。",
+      "duplicateOf": null,
+      "startedAt": 1796370223477,
+      "finishedAt": 1796371131049,
+      "acceptancePassed": false,
+      "checkCount": null,
+      "failedCheckCount": 0,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": null,
+        "cached": null,
+        "write": null,
+        "output": null,
+        "calls": 1,
+        "unknown": 1
+      },
+      "unknownUsageRequests": 1,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\acceptance\\FULL\\result.json",
+      "nativeFile": null,
+      "recoveryFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796369075317\\recovery.json"
+    },
+    {
+      "version": "O",
+      "id": "DESK",
+      "runId": "O-DESK-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796370846717,
+      "finishedAt": 1796371728461,
+      "acceptancePassed": false,
+      "checkCount": 5,
+      "failedCheckCount": 4,
+      "protectionObservedTotal": 1005981,
+      "usage": {
+        "input": 838794,
+        "cached": 707456,
+        "write": 0,
+        "output": 76639,
+        "calls": 33,
+        "unknown": 3
+      },
+      "unknownUsageRequests": 3,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\acceptance\\DESK\\result.json",
+      "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\O-DESK-R-recovered-usage.json",
+      "recoveryFile": null
+    },
+    {
+      "version": "O",
+      "id": "ANDROID",
+      "runId": "O-ANDROID-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": true,
+      "exclusionReason": "因我方重复运行更正而主动取消；保留原始完整用量、验收结果和事件记录作为取消证据。",
+      "duplicateOf": {
+        "runId": "O-ANDROID-R",
+        "runDir": "benchmark-runs/formal-2026-12-04/O-real-1796371988802"
+      },
+      "startedAt": 1796371728475,
+      "finishedAt": 1796371898377,
+      "acceptancePassed": false,
+      "checkCount": 3,
+      "failedCheckCount": 3,
+      "protectionObservedTotal": 20915,
+      "usage": {
+        "input": 12193,
+        "cached": 0,
+        "write": 0,
+        "output": 8722,
+        "calls": 1,
+        "unknown": 0
+      },
+      "unknownUsageRequests": 0,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\acceptance\\ANDROID\\result.json",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "O",
+      "id": "FULL",
+      "runId": "O-FULL-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796371022163,
+      "finishedAt": 1796371717825,
+      "acceptancePassed": false,
+      "checkCount": 4,
+      "failedCheckCount": 4,
+      "protectionObservedTotal": 1013916,
+      "usage": {
+        "input": 877620,
+        "cached": 777995,
+        "write": 0,
+        "output": 65473,
+        "calls": 36,
+        "unknown": 3
+      },
+      "unknownUsageRequests": 3,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663\\acceptance\\FULL\\result.json",
+      "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371021663\\O-FULL-R-recovered-usage.json",
+      "recoveryFile": null
+    },
+    {
+      "version": "O",
+      "id": "DESK",
+      "runId": "O-DESK-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739",
+      "status": "interrupted",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": true,
+      "exclusionReason": "重复启动的 O-DESK-R 已由用户 Ctrl+C 中断；该 run 无对应 worker/CLI 进程，events.jsonl 最后事件 2026-12-04T08:09:56.252Z；请求 8e816c65-req-1 有 started 记录但无完成 usage/ledger。token 用量与供应商费用未知。该重复批次排除于基准样本，原样本保留在 benchmark-runs/formal-2026-12-04/O-real-1796370846269。",
+      "duplicateOf": {
+        "runId": "O-DESK-R",
+        "runDir": "benchmark-runs/formal-2026-12-04/O-real-1796370846269"
+      },
+      "startedAt": 1796371735495,
+      "finishedAt": 1796372190825,
+      "acceptancePassed": false,
+      "checkCount": null,
+      "failedCheckCount": 0,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": null,
+        "cached": null,
+        "write": null,
+        "output": null,
+        "calls": 1,
+        "unknown": 1
+      },
+      "unknownUsageRequests": 1,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739\\acceptance\\DESK\\result.json",
+      "nativeFile": null,
+      "recoveryFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739\\recovery.json"
+    },
+    {
+      "version": "O",
+      "id": "ANDROID",
+      "runId": "O-ANDROID-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": false,
+      "exclusionReason": null,
+      "duplicateOf": null,
+      "startedAt": 1796371989408,
+      "finishedAt": 1796372740445,
+      "acceptancePassed": false,
+      "checkCount": 3,
+      "failedCheckCount": 3,
+      "protectionObservedTotal": 1037743,
+      "usage": {
+        "input": 863475,
+        "cached": 733809,
+        "write": 0,
+        "output": 65769,
+        "calls": 37,
+        "unknown": 4
+      },
+      "unknownUsageRequests": 4,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\acceptance\\ANDROID\\result.json",
+      "nativeFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371988802\\O-ANDROID-R-recovered-usage.json",
+      "recoveryFile": null
+    }
+  ],
+  "excludedAttempts": [
+    {
+      "version": "O",
+      "id": "ANDROID",
+      "runId": "O-ANDROID-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269",
+      "status": "failed",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": true,
+      "exclusionReason": "因我方重复运行更正而主动取消；保留原始完整用量、验收结果和事件记录作为取消证据。",
+      "duplicateOf": {
+        "runId": "O-ANDROID-R",
+        "runDir": "benchmark-runs/formal-2026-12-04/O-real-1796371988802"
+      },
+      "startedAt": 1796371728475,
+      "finishedAt": 1796371898377,
+      "acceptancePassed": false,
+      "checkCount": 3,
+      "failedCheckCount": 3,
+      "protectionObservedTotal": 20915,
+      "usage": {
+        "input": 12193,
+        "cached": 0,
+        "write": 0,
+        "output": 8722,
+        "calls": 1,
+        "unknown": 0
+      },
+      "unknownUsageRequests": 0,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269\\acceptance\\ANDROID\\result.json",
+      "nativeFile": null,
+      "recoveryFile": null
+    },
+    {
+      "version": "O",
+      "id": "DESK",
+      "runId": "O-DESK-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739",
+      "status": "interrupted",
+      "platformStatus": "cancelled",
+      "excludedFromBenchmark": true,
+      "exclusionReason": "重复启动的 O-DESK-R 已由用户 Ctrl+C 中断；该 run 无对应 worker/CLI 进程，events.jsonl 最后事件 2026-12-04T08:09:56.252Z；请求 8e816c65-req-1 有 started 记录但无完成 usage/ledger。token 用量与供应商费用未知。该重复批次排除于基准样本，原样本保留在 benchmark-runs/formal-2026-12-04/O-real-1796370846269。",
+      "duplicateOf": {
+        "runId": "O-DESK-R",
+        "runDir": "benchmark-runs/formal-2026-12-04/O-real-1796370846269"
+      },
+      "startedAt": 1796371735495,
+      "finishedAt": 1796372190825,
+      "acceptancePassed": false,
+      "checkCount": null,
+      "failedCheckCount": 0,
+      "protectionObservedTotal": null,
+      "usage": {
+        "input": null,
+        "cached": null,
+        "write": null,
+        "output": null,
+        "calls": 1,
+        "unknown": 1
+      },
+      "unknownUsageRequests": 1,
+      "costUsd": null,
+      "costSource": "unknown",
+      "resultFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739\\result.json",
+      "acceptanceEvidence": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739\\acceptance\\DESK\\result.json",
+      "nativeFile": null,
+      "recoveryFile": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739\\recovery.json"
+    }
+  ],
+  "totals": {
+    "B": {
+      "attempted": 6,
+      "finished": 6,
+      "productPassed": 0,
+      "fullPassed": 0,
+      "requests": 124,
+      "requestStartedCount": 124,
+      "ledgerCount": 124,
+      "nativeDshCount": 0,
+      "unpairedDshRequestCount": 0,
+      "unknownUsageRequests": 1,
+      "input": 1059023,
+      "output": 217092,
+      "unknownCostRequests": 124
+    },
+    "O": {
+      "attempted": 6,
+      "finished": 6,
+      "productPassed": 1,
+      "fullPassed": 0,
+      "requests": 226,
+      "requestStartedCount": 226,
+      "ledgerCount": 226,
+      "nativeDshCount": 199,
+      "unpairedDshRequestCount": 12,
+      "unknownUsageRequests": 14,
+      "input": 7947379,
+      "output": 386223,
+      "unknownCostRequests": 226
+    }
+  },
+  "local": {
+    "B": {
+      "file": "benchmark-runs\\formal-2026-12-04\\B-local-1796363740973\\result.json",
+      "normal": 6,
+      "faultPass": 0,
+      "faultTotal": 12
+    },
+    "O": {
+      "file": "benchmark-runs\\formal-2026-12-04\\O-local-1796368037346\\result.json",
+      "normal": 6,
+      "faultPass": 12,
+      "faultTotal": 12
+    }
+  },
+  "nativeIssues": [
+    {
+      "id": "CLI",
+      "runId": "O-CLI-R",
+      "proxyDshRequests": 29,
+      "nativeDshCalls": 28,
+      "sourceMismatchRequests": 1,
+      "note": "DSH 原生日志替代代理 DSH token；未能与原生日志配对的代理请求不重复计 token，并按用量不确定调用计入阶段统计。"
+    },
+    {
+      "id": "API",
+      "runId": "O-API-R",
+      "proxyDshRequests": 26,
+      "nativeDshCalls": 25,
+      "sourceMismatchRequests": 1,
+      "note": "DSH 原生日志替代代理 DSH token；未能与原生日志配对的代理请求不重复计 token，并按用量不确定调用计入阶段统计。"
+    },
+    {
+      "id": "DESK",
+      "runId": "O-DESK-R",
+      "proxyDshRequests": 32,
+      "nativeDshCalls": 29,
+      "sourceMismatchRequests": 3,
+      "note": "DSH 原生日志替代代理 DSH token；未能与原生日志配对的代理请求不重复计 token，并按用量不确定调用计入阶段统计。"
+    },
+    {
+      "id": "FULL",
+      "runId": "O-FULL-R",
+      "proxyDshRequests": 35,
+      "nativeDshCalls": 32,
+      "sourceMismatchRequests": 3,
+      "note": "DSH 原生日志替代代理 DSH token；未能与原生日志配对的代理请求不重复计 token，并按用量不确定调用计入阶段统计。"
+    },
+    {
+      "id": "ANDROID",
+      "runId": "O-ANDROID-R",
+      "proxyDshRequests": 36,
+      "nativeDshCalls": 32,
+      "sourceMismatchRequests": 4,
+      "note": "DSH 原生日志替代代理 DSH token；未能与原生日志配对的代理请求不重复计 token，并按用量不确定调用计入阶段统计。"
+    }
+  ],
+  "sourceAccounting": {
+    "B": [
+      {
+        "id": "WEB",
+        "runId": "B-WEB-R",
+        "requestStartedCount": 32,
+        "ledgerCount": 32,
+        "dshProxyCount": 16,
+        "nativeDshCount": 0,
+        "unpairedDshRequestCount": 0
+      },
+      {
+        "id": "CLI",
+        "runId": "B-CLI-R",
+        "requestStartedCount": 19,
+        "ledgerCount": 19,
+        "dshProxyCount": 8,
+        "nativeDshCount": 0,
+        "unpairedDshRequestCount": 0
+      },
+      {
+        "id": "API",
+        "runId": "B-API-R",
+        "requestStartedCount": 18,
+        "ledgerCount": 18,
+        "dshProxyCount": 8,
+        "nativeDshCount": 0,
+        "unpairedDshRequestCount": 0
+      },
+      {
+        "id": "FULL",
+        "runId": "B-FULL-R",
+        "requestStartedCount": 19,
+        "ledgerCount": 19,
+        "dshProxyCount": 8,
+        "nativeDshCount": 0,
+        "unpairedDshRequestCount": 0
+      },
+      {
+        "id": "DESK",
+        "runId": "B-DESK-R",
+        "requestStartedCount": 18,
+        "ledgerCount": 18,
+        "dshProxyCount": 8,
+        "nativeDshCount": 0,
+        "unpairedDshRequestCount": 0
+      },
+      {
+        "id": "ANDROID",
+        "runId": "B-ANDROID-R",
+        "requestStartedCount": 18,
+        "ledgerCount": 18,
+        "dshProxyCount": 8,
+        "nativeDshCount": 0,
+        "unpairedDshRequestCount": 0
+      }
+    ],
+    "O": [
+      {
+        "id": "WEB",
+        "runId": "O-WEB-R",
+        "requestStartedCount": 63,
+        "ledgerCount": 63,
+        "dshProxyCount": 53,
+        "nativeDshCount": 53,
+        "unpairedDshRequestCount": 0
+      },
+      {
+        "id": "CLI",
+        "runId": "O-CLI-R",
+        "requestStartedCount": 30,
+        "ledgerCount": 30,
+        "dshProxyCount": 29,
+        "nativeDshCount": 28,
+        "unpairedDshRequestCount": 1
+      },
+      {
+        "id": "API",
+        "runId": "O-API-R",
+        "requestStartedCount": 27,
+        "ledgerCount": 27,
+        "dshProxyCount": 26,
+        "nativeDshCount": 25,
+        "unpairedDshRequestCount": 1
+      },
+      {
+        "id": "FULL",
+        "runId": "O-FULL-R",
+        "requestStartedCount": 36,
+        "ledgerCount": 36,
+        "dshProxyCount": 35,
+        "nativeDshCount": 32,
+        "unpairedDshRequestCount": 3
+      },
+      {
+        "id": "DESK",
+        "runId": "O-DESK-R",
+        "requestStartedCount": 33,
+        "ledgerCount": 33,
+        "dshProxyCount": 32,
+        "nativeDshCount": 29,
+        "unpairedDshRequestCount": 3
+      },
+      {
+        "id": "ANDROID",
+        "runId": "O-ANDROID-R",
+        "requestStartedCount": 37,
+        "ledgerCount": 37,
+        "dshProxyCount": 36,
+        "nativeDshCount": 32,
+        "unpairedDshRequestCount": 4
+      }
+    ]
+  },
+  "benchmarkExclusions": [
+    {
+      "version": "O",
+      "id": "ANDROID",
+      "runId": "O-ANDROID-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796370846269",
+      "reason": "因我方重复运行更正而主动取消；保留原始完整用量、验收结果和事件记录作为取消证据。",
+      "duplicateOf": {
+        "runId": "O-ANDROID-R",
+        "runDir": "benchmark-runs/formal-2026-12-04/O-real-1796371988802"
+      }
+    },
+    {
+      "version": "O",
+      "id": "DESK",
+      "runId": "O-DESK-R",
+      "runDir": "benchmark-runs\\formal-2026-12-04\\O-real-1796371734739",
+      "reason": "重复启动的 O-DESK-R 已由用户 Ctrl+C 中断；该 run 无对应 worker/CLI 进程，events.jsonl 最后事件 2026-12-04T08:09:56.252Z；请求 8e816c65-req-1 有 started 记录但无完成 usage/ledger。token 用量与供应商费用未知。该重复批次排除于基准样本，原样本保留在 benchmark-runs/formal-2026-12-04/O-real-1796370846269。",
+      "duplicateOf": {
+        "runId": "O-DESK-R",
+        "runDir": "benchmark-runs/formal-2026-12-04/O-real-1796370846269"
+      }
+    }
+  ],
+  "unknownCostPolicy": "All provider prices are unknown; costs are null. Audited token totals use request-ledger records, replacing DSH proxy usage with native DSH usage when available. Unpaired proxy DSH requests are counted as usage-unknown calls and are not double-counted for tokens.",
+  "illustrativeOnly": {
+    "rates": {
+      "currency": "USD",
+      "basis": "invented_sensitivity_not_actual_price",
+      "expensive": {
+        "input": 10,
+        "cached": 1,
+        "write": 10,
+        "output": 30
+      },
+      "economy": {
+        "input": 1,
+        "cached": 0.1,
+        "write": 1,
+        "output": 3
+      }
+    },
+    "stageTotals": {
+      "codex": {
+        "input": 183287,
+        "cached": 95658,
+        "write": 0,
+        "output": 41983,
+        "calls": 15,
+        "unknown": 2
+      },
+      "dsh": {
+        "input": 7764092,
+        "cached": 7230848,
+        "write": 0,
+        "output": 344240,
+        "calls": 211,
+        "unknown": 12
+      },
+      "zcode": {
+        "input": 0,
+        "cached": 0,
+        "write": 0,
+        "output": 0,
+        "calls": 0,
+        "unknown": 0
+      }
+    },
+    "scenarios": [
+      {
+        "name": "高价档",
+        "factor": 0.8,
+        "multi": 4.5204868,
+        "single": 18.3123904,
+        "saving": 13.791903600000001,
+        "savingPct": 0.7531460010813225
+      },
+      {
+        "name": "高价档",
+        "factor": 1,
+        "multi": 4.5204868,
+        "single": 22.890488,
+        "saving": 18.3700012,
+        "savingPct": 0.802516800865058
+      },
+      {
+        "name": "高价档",
+        "factor": 1.5,
+        "multi": 4.5204868,
+        "single": 34.335732,
+        "saving": 29.8152452,
+        "savingPct": 0.8683445339100386
+      },
+      {
+        "name": "经济档",
+        "factor": 0.8,
+        "multi": 4.5204868,
+        "single": 1.8312390399999998,
+        "saving": -2.6892477599999998,
+        "savingPct": -1.468539989186775
+      },
+      {
+        "name": "经济档",
+        "factor": 1,
+        "multi": 4.5204868,
+        "single": 2.2890487999999998,
+        "saving": -2.231438,
+        "savingPct": -0.9748319913494199
+      },
+      {
+        "name": "经济档",
+        "factor": 1.5,
+        "multi": 4.5204868,
+        "single": 3.4335731999999997,
+        "saving": -1.0869136,
+        "savingPct": -0.31655466089961326
+      }
+    ],
+    "uniformScenarios": [
+      {
+        "name": "统一高价档",
+        "factor": 0.8,
+        "multi": 25.121926000000002,
+        "single": 18.3123904,
+        "saving": -6.8095356,
+        "savingPct": -0.3718539989186775
+      },
+      {
+        "name": "统一高价档",
+        "factor": 1,
+        "multi": 25.121926000000002,
+        "single": 22.890488,
+        "saving": -2.2314380000000007,
+        "savingPct": -0.09748319913494201
+      },
+      {
+        "name": "统一高价档",
+        "factor": 1.5,
+        "multi": 25.121926000000002,
+        "single": 34.335732,
+        "saving": 9.213805999999998,
+        "savingPct": 0.2683445339100386
+      },
+      {
+        "name": "统一经济档",
+        "factor": 0.8,
+        "multi": 2.5121925999999997,
+        "single": 1.8312390399999998,
+        "saving": -0.6809535599999998,
+        "savingPct": -0.37185399891867743
+      },
+      {
+        "name": "统一经济档",
+        "factor": 1,
+        "multi": 2.5121925999999997,
+        "single": 2.2890487999999998,
+        "saving": -0.2231437999999999,
+        "savingPct": -0.09748319913494195
+      },
+      {
+        "name": "统一经济档",
+        "factor": 1.5,
+        "multi": 2.5121925999999997,
+        "single": 3.4335731999999997,
+        "saving": 0.9213806,
+        "savingPct": 0.2683445339100387
+      }
+    ],
+    "comparisonScope": "Synthetic sensitivity arithmetic only. Single-agent usage is modeled from the observed DSH coding stage; no paired delivery, review, quality, or cost experiment was performed."
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "dsh",
+    "name": "DeepSeek Harness (DSH)",
+    "version": "1.2.0",
+    "minHostVersion": "1.0.0",
+    "adapterType": "full-agent",
+    "costTier": "high-value",
+    "badge": "主力编码 · 完整实现",
+    "description": "DeepSeek Harness 完整编程子分支实现：支持本机 dsh CLI 注入或内置全协议（OpenAI Chat / Responses / Anthropic / Gemini）多轮读/补丁/写/测试工具闭环。",
+    "sourceDir": "dsh-plugin",
+    "capabilities": [
+      "session.read",
+      "task.exec",
+      "workspace.read",
+      "workspace.write",
+      "shell.run",
+      "metrics.read",
+      "network.llm"
+    ]
+  },
+  {
+    "id": "zcode",
+    "name": "ZCode Sub-Branch Adapter",
+    "version": "1.0.0",
+    "minHostVersion": "1.0.0",
+    "adapterType": "protocol-adapter",
+    "costTier": "fast-assist",
+    "badge": "审查/单测 · 双轨整合",
+    "description": "ZCode 审查验收适配器：优先调用本机 zcode CLI，未安装时启用全量 Diff 审查与单测工具引擎，输出结构化 [PASS] / [NEEDS_FIX] 结论。",
+    "sourceDir": "zcode-plugin",
+    "capabilities": [
+      "session.read",
+      "task.exec",
+      "workspace.read",
+      "workspace.write",
+      "shell.run",
+      "network.llm"
+    ]
+  },
+  {
+    "id": "codex",
+    "name": "Codex Sub-Branch Adapter",
+    "version": "1.0.0",
+    "minHostVersion": "1.0.0",
+    "adapterType": "protocol-adapter",
+    "costTier": "deep-reasoning",
+    "badge": "架构/规划 · 双轨整合",
+    "description": "Codex 架构规划适配器：优先调用本机 codex CLI 并注入第三方 API，未安装时自动启用只读全仓检索架构分析引擎，深入读取代码后完成任务拆解。",
+    "sourceDir": "codex-plugin",
+    "capabilities": [
+      "session.read",
+      "task.exec",
+      "workspace.read",
+      "workspace.write",
+      "shell.run",
+      "network.llm"
+    ]
+  },
+  {
+    "id": "antigravity",
+    "name": "Google Antigravity CLI",
+    "shortName": "Antigravity",
+    "version": "1.0.0",
+    "minHostVersion": "1.0.0",
+    "adapterType": "protocol-adapter",
+    "costTier": "deep-reasoning",
+    "badge": "只读规划 · Google 官方 CLI",
+    "description": "通过本机未修改的 Google Antigravity CLI（agy）执行只读规划；使用 CLI 自己的登录，不读取或传递 OAuth 凭据。提示词和规划所需工作区内容会发送给 Google；不会作为编码执行 Agent。",
+    "sourceDir": "antigravity-plugin",
+    "cliConfig": {
+      "command": "agy",
+      "versionArgs": ["--version"],
+      "argsTemplate": "--input-format stream-json --output-format stream-json --mode=plan --print-timeout 10m",
+      "promptMode": "stdin",
+      "stdinFormat": "antigravity-stream-json",
+      "credentialIsolation": "google-cli",
+      "strictExitCode": true,
+      "fallbackMode": "readonly"
+    },
+    "capabilities": [
+      "task.exec",
+      "workspace.read",
+      "network.llm"
+    ]
+  }
+]

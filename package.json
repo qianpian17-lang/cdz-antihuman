@@ -1,0 +1,38 @@
+{
+  "name": "dsh-multi-agent-ide-platform",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "基于 Java 与 WebSocket 的插件化多 AI 编程助手远程控制平台（DSH 监控台 / IDE 总控制端）",
+  "scripts": {
+    "setup": "cd pc-ide && npm install && cd ../relay-server && npm install",
+    "setup:desktop": "cd desktop-electron && npm install",
+    "start:ide": "powershell -ExecutionPolicy Bypass -File ./start-ide.ps1",
+    "start:server": "node --no-warnings pc-ide/src/index.js",
+    "start:relay": "node --no-warnings relay-server/src/index.js",
+    "dev:desktop": "cd desktop-electron && npm run dev",
+    "build:win": "cd desktop-electron && npm run dist:win",
+    "release:bump": "node scripts/release-desktop.mjs bump",
+    "publish:release": "node scripts/release-desktop.mjs publish",
+    "sync:mobile": "node scripts/sync-mobile-assets.js",
+    "test:scheduler": "node --no-warnings tests/stream-scheduler.test.js",
+    "test:protocol": "node --no-warnings tests/protocol-contract.test.js",
+    "test:workspace": "node --no-warnings tests/workspace-boundary.test.js",
+    "test:database": "node --no-warnings tests/database-bootstrap.test.js",
+    "test:execution": "node --no-warnings --test tests/execution-reliability.test.js",
+    "test:recovery": "node --no-warnings benchmarks/recovery-fixtures.mjs",
+    "test:antigravity": "node --no-warnings --test tests/antigravity-cli.test.js",
+    "test:attachments": "node --no-warnings tests/verify-composer-attachments.mjs",
+    "test:relay": "node --no-warnings tests/relay-security.test.js",
+    "test:e2e": "node --no-warnings tests/e2e-platform.test.js",
+    "test:all": "npm run test:scheduler && npm run test:protocol && npm run test:workspace && npm run test:database && npm run test:execution && node --test benchmarks/usage-proxy.test.mjs && npm run test:recovery && npm run test:antigravity && npm run test:attachments && npm run test:relay && npm run test:e2e",
+    "build:android": "cd android-client && .\\gradlew.bat verifyDebugUnitTests assembleDebug"
+  },
+  "dependencies": {
+    "csv-parse": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.7.3"
+  }
+}

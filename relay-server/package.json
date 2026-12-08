@@ -1,0 +1,13 @@
+{
+  "name": "dsh-relay-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DSH 轻量可选公网 WebSocket 中继转发服务",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --no-warnings src/index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

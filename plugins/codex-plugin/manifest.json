@@ -1,0 +1,18 @@
+{
+  "id": "codex",
+  "name": "Codex Sub-Branch Adapter",
+  "version": "1.0.0",
+  "minHostVersion": "1.0.0",
+  "adapterType": "protocol-adapter",
+  "costTier": "deep-reasoning",
+  "entry": "index.js",
+  "description": "Codex 异构协议适配器（完成协议适配验证：原生 JSONL 事件流 <-> IDE 统一协议）",
+  "capabilities": [
+    "session.read",
+    "task.exec",
+    "workspace.read",
+    "workspace.write",
+    "shell.run",
+    "network.llm"
+  ]
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DSH Studio Remote · 手机远程端</title>
+  <link rel="stylesheet" href="./css/mobile.css" />
+</head>
+<body>
+  <!-- Auth Screen -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-orb">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h2>DSH Studio 远程控制端</h2>
+      <p class="muted small">随时随地连接电脑端 IDE 总控台，远程下发任务、一键切换子分支 Agent 并实时查看桌面。</p>
+      <div class="stack-sm">
+        <input id="loginUser" class="ag-input" value="admin" placeholder="用户名" />
+        <input id="loginPass" type="password" class="ag-input" value="admin123" placeholder="密码（默认 admin123）" />
+      </div>
+      <div class="row-gap">
+        <button class="btn-cta flex-1" id="btnLogin">一键登录进入</button>
+        <button class="btn-ghost" id="btnRegister">注册</button>
+      </div>
+      <div id="authMsg" class="small err-text"></div>
+    </div>
+  </section>
+
+  <!-- Main Shell -->
+  <div id="mainShell" class="app-shell hidden">
+    <header class="m-header">
+      <div class="row-gap">
+        <div class="m-logo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="m-title" id="headerTitle">节点连接</div>
+          <div class="m-sub" id="connSubtitle">未连接电脑 IDE</div>
+        </div>
+      </div>
+      <div class="row-gap">
+        <span class="status-pill" id="connPill">离线</span>
+        <button class="btn-ghost btn-xs" id="btnTheme">主题</button>
+      </div>
+    </header>
+
+    <div id="staleBanner" class="stale-banner hidden">
+      <span id="staleBannerText">当前展示本地缓存 · 数据已过期</span>
+      <button class="btn-xs-accent" id="btnForceSync">立即同步</button>
+    </div>
+
+    <main class="m-content">
+      <!-- Page 1: Nodes -->
+      <section class="page active" id="page-nodes">
+        <div class="ag-card">
+          <div class="card-head">
+            <strong>我的电脑 IDE 节点</strong>
+            <button class="btn-xs-accent" id="btnToggleAddNode">+ 添加新节点</button>
+          </div>
+          <div id="addNodeDrawer" class="stack-sm hidden" style="margin-bottom:10px;">
+            <input id="nodeName" class="ag-input" placeholder="节点名称（如：实验室台式机 IDE）" />
+            <input id="nodeWsUrl" class="ag-input" placeholder="WSS 地址（如：wss://192.168.1.10:9443/ws）" />
+            <input id="nodeFingerprint" class="ag-input" placeholder="TLS SHA-256 指纹（首次配对可留空自动锁定）" />
+            <input id="nodeToken" class="ag-input" placeholder="访问令牌 Token（从电脑 IDE 配对面板复制）" />
+            <input id="nodeRelayUrl" class="ag-input" placeholder="可选公网中继地址（ws://...）" />
+            <input id="nodeRelayNodeId" class="ag-input" placeholder="可选中继节点 ID（默认同节点 ID）" />
+            <input id="nodeRelaySecret" class="ag-input" type="password" placeholder="可选中继密钥（Relay Secret）" />
+            <label class="row-gap small">
+              <input type="checkbox" id="nodeUseRelay" /> 优先通过公网中继连接
+            </label>
+            <button class="btn-cta" id="btnSaveNode">保存并加密 Token</button>
+          </div>
+          <div id="nodeList" class="stack-sm"></div>
+        </div>
+
+        <div class="ag-card">
+          <div class="small muted">提示：在电脑端 IDE 点击左下角「手机配对」即可查看局域网 WSS 地址与 Token，连接后会自动跳转到「会话任务」页。</div>
+        </div>
+      </section>
+
+      <!-- Page 2: Sessions & Tasks -->
+      <section class="page" id="page-tasks">
+        <div class="ag-card">
+          <div class="card-head">
+            <strong>协同会话</strong>
+            <button class="btn-xs-accent" id="btnToggleNewSession">+ 远程新建</button>
+          </div>
+          <div id="newSessionBox" class="stack-sm hidden" style="margin-bottom:10px;">
+            <input id="mNewTitle" class="ag-input" placeholder="会话名称（如：排序模块开发）" />
+            <input id="mNewGoal" class="ag-input" placeholder="共享任务目标" />
+            <select id="mNewAgent" class="ag-input">
+              <option value="codex">Codex 子分支（架构规划）</option>
+              <option value="dsh" selected>DSH 子分支（主力高性价比编码）</option>
+              <option value="zcode">ZCode 子分支（审查与测试）</option>
+            </select>
+            <button class="btn-cta" id="btnCreateRemoteSession">在电脑 IDE 中创建会话</button>
+          </div>
+          <div id="mSessionList" class="chip-scroll"></div>
+        </div>
+
+        <div class="ag-card">
+          <div class="row-between">
+            <strong id="mActiveSessTitle">当前会话</strong>
+            <span class="status-pill ok" id="mActiveAgentBadge">--</span>
+          </div>
+          <div class="small muted" id="mSharedGoal" style="margin-top:4px;">目标：--</div>
+          <div class="progress-track" style="margin:8px 0 4px;"><div class="progress-fill" id="mProgressBar" style="width:0%"></div></div>
+          <div class="small muted" id="mMilestonesSummary">里程碑：--</div>
+
+          <div class="agent-segmented" style="margin-top:10px;">
+            <button class="seg-btn" data-agent="codex"><span class="dot dot-codex"></span>Codex</button>
+            <button class="seg-btn" data-agent="dsh"><span class="dot dot-dsh"></span>DSH</button>
+            <button class="seg-btn" data-agent="zcode"><span class="dot dot-zcode"></span>ZCode</button>
+          </div>
+        </div>
+
+        <!-- Quick Prompts for Effortless Mobile Touch -->
+        <div class="chip-scroll">
+          <button class="quick-chip" data-quick="请分析当前工作区并拆解开发里程碑">✨ 拆解里程碑</button>
+          <button class="quick-chip" data-quick="请梳理当前会话已完成进度、遗留问题与下一步计划">⚡ 梳理当前进度</button>
+          <button class="quick-chip" data-quick="请审查最新修改的代码文件并给出优化建议">🔍 审查最新代码</button>
+        </div>
+
+        <div id="mChatBox" class="m-chat-box"></div>
+
+        <div id="mStreamBox" class="m-stream-box hidden">
+          <div class="row-between small">
+            <strong id="mStreamLabel">正在流式响应...</strong>
+            <span id="mStreamMetrics">0%</span>
+          </div>
+          <pre id="mStreamText" class="m-stream-pre"></pre>
+        </div>
+
+        <div id="mOptionCollapsedBar" class="m-option-collapsed hidden">
+          <button type="button" class="m-option-expand-btn" id="btnMOptionExpand">
+            <span class="m-option-expand-label">展开选项</span>
+            <span class="m-option-collapsed-q" id="mOptionCollapsedQuestion"></span>
+          </button>
+          <button type="button" class="m-option-icon-btn" id="btnMOptionCollapsedClose" title="关闭选项框" aria-label="关闭选项框">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div id="mOptionPopup" class="m-option-popup hidden">
+          <div class="m-option-head">
+            <div class="m-option-head-left">
+              <span class="m-option-question" id="mOptionQuestion">请选择你的偏好</span>
+            </div>
+            <div class="m-option-head-actions">
+              <button type="button" class="m-option-mode-btn" id="btnMOptionMode">单选</button>
+              <button type="button" class="m-option-icon-btn" id="btnMOptionCollapse" title="收起" aria-label="收起选项">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <button type="button" class="m-option-icon-btn" id="btnMOptionClose" title="关闭" aria-label="关闭选项框">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="m-option-body">
+            <div id="mOptionList" class="m-option-list"></div>
+            <div class="m-option-custom-item" id="mOptionCustomItem">
+              <button type="button" class="m-option-item is-custom" id="btnMOptionCustomToggle">
+                <span class="m-opt-key" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+                <span class="m-opt-body">
+                  <span class="m-opt-title">其他</span>
+                  <span class="m-opt-desc">自由补充其他想法</span>
+                </span>
+              </button>
+              <div id="mOptionCustomWrap" class="m-option-custom-wrap hidden">
+                <textarea id="mOptionCustomInput" rows="1" placeholder="输入你的想法或补充要求..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="m-option-foot">
+            <span class="small muted" id="mOptionHint"></span>
+            <div class="row-gap">
+              <button type="button" class="btn-ghost btn-xs hidden" id="btnMOptionClear">重置</button>
+              <button type="button" class="btn-xs-accent" id="btnMOptionSubmit" disabled>发送</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="m-composer">
+          <textarea id="mPrompt" rows="2" placeholder="输入自然语言任务指令，交由当前子分支执行..."></textarea>
+          <div class="row-between">
+            <button class="btn-danger-sm hidden" id="btnMCancel">中止</button>
+            <button class="btn-cta flex-1" id="btnMDispatch">下发到电脑 IDE</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 3: Plugins -->
+      <section class="page" id="page-plugins">
+        <div class="ag-card">
+          <div class="card-head">
+            <strong>子分支插件 & 权限隔离</strong>
+            <button class="btn-ghost btn-xs" id="btnMRefreshPlugins">↻ 刷新</button>
+          </div>
+          <div id="mPluginList" class="stack-md"></div>
+        </div>
+      </section>
+
+      <!-- Page 4: Desktop Viewer -->
+      <section class="page" id="page-desktop">
+        <div class="ag-card">
+          <div class="card-head">
+            <strong>电脑 IDE 桌面实时画面</strong>
+            <div class="row-gap">
+              <select id="desktopFpsSelect" class="ag-input" style="width:auto;padding:4px 8px;">
+                <option value="0.5">0.5 FPS</option>
+                <option value="1" selected>1 FPS</option>
+                <option value="2">2 FPS</option>
+              </select>
+              <button class="btn-ghost btn-xs" id="btnMDesktopOnce">单帧</button>
+              <button class="btn-xs-accent" id="btnMDesktopToggle">暂停</button>
+            </div>
+          </div>
+          <div class="small muted" id="mDesktopMeta">进入桌面页按需订阅，离开自动停推</div>
+          <canvas id="mDesktopCanvas" class="m-desktop-canvas" width="960" height="540"></canvas>
+        </div>
+      </section>
+
+      <!-- Page 5: Monitor & Audit -->
+      <section class="page" id="page-monitor">
+        <div class="ag-card">
+          <div class="card-head">
+            <strong>环境保障 & 中转站额度</strong>
+            <button class="btn-xs-accent" id="btnMProbeRelay">探测中转</button>
+          </div>
+          <div id="mHealthCard" class="stack-sm"></div>
+          <div class="small muted" id="mCoalesceStats" style="margin-top:6px;">合帧调度统计：等待流式任务</div>
+        </div>
+        <div class="ag-card">
+          <div class="card-head">
+            <strong>操作与安全审计日志</strong>
+            <button class="btn-ghost btn-xs" id="btnMRefreshAudit">刷新</button>
+          </div>
+          <div id="mAuditList" class="stack-sm"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="m-nav">
+      <button class="nav-btn active" data-page="nodes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>节点</span>
+      </button>
+      <button class="nav-btn" data-page="tasks">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>任务</span>
+      </button>
+      <button class="nav-btn" data-page="plugins">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>插件</span>
+      </button>
+      <button class="nav-btn" data-page="desktop">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>桌面</span>
+      </button>
+      <button class="nav-btn" data-page="monitor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>监控</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="mToast" class="m-toast hidden"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
