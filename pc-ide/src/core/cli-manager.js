@@ -290,29 +290,97 @@ export function resolveCliExecutionTarget(commandPath = '') {
     } catch {
       // fall through to cmd wrapper
     }
-    return { file: cmd, prefixArgs: [], useShell: true, directJs: false };
+    return {
+      file: process.platform === 'win32' && /\s/.test(cmd) ? quoteWinCmdArg(cmd) : cmd,
+      prefixArgs: [],
+      useShell: true,
+      directJs: false
+    };
   }
 
   if (process.platform === 'win32' && /\.(?:cmd|bat)$/i.test(cmd)) {
-    return { file: cmd, prefixArgs: [], useShell: true, directJs: false };
+    return {
+      file: /\s/.test(cmd) ? quoteWinCmdArg(cmd) : cmd,
+      prefixArgs: [],
+      useShell: true,
+      directJs: false
+    };
   }
 
   return { file: cmd, prefixArgs: [], useShell: false, directJs: false };
 }
 
-function resolveNpmInvocation(args = []) {
-  const npmCliJs = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
-  if (fs.existsSync(npmCliJs)) {
+export function quoteWinCmdArg(arg = '') {
+  const s = String(arg ?? '');
+  if (process.platform !== 'win32') return s;
+  if (!s) return '""';
+  if (/^".*"$/.test(s)) return s;
+  if (!/[\s"&|<>^%!]/.test(s)) return s;
+  return `"${s.replace(/"/g, '\\"')}"`;
+}
+
+export function findSystemNpmCli() {
+  const candidateDirs = [];
+  const addDir = (dir) => {
+    const clean = String(dir || '').trim();
+    if (!clean) return;
+    if (!candidateDirs.includes(clean)) candidateDirs.push(clean);
+  };
+
+  addDir(path.dirname(process.execPath));
+  if (process.platform === 'win32') {
+    addDir(path.join(process.env.ProgramFiles || 'C:\\Program Files', 'nodejs'));
+    addDir(path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'nodejs'));
+    if (process.env.NVM_SYMLINK) addDir(process.env.NVM_SYMLINK);
+  }
+  const pathEnv = String(process.env.PATH || process.env.Path || '');
+  for (const seg of pathEnv.split(path.delimiter)) {
+    addDir(seg);
+  }
+
+  const nodeExeName = process.platform === 'win32' ? 'node.exe' : 'node';
+  let fallbackCandidate = null;
+
+  for (const dir of candidateDirs) {
+    const directNpmCli = path.join(dir, 'node_modules', 'npm', 'bin', 'npm-cli.js');
+    const unixNpmCli = process.platform !== 'win32'
+      ? path.resolve(dir, '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js')
+      : '';
+    const npmCliJs = fs.existsSync(directNpmCli)
+      ? directNpmCli
+      : unixNpmCli && fs.existsSync(unixNpmCli)
+        ? unixNpmCli
+        : '';
+    if (!npmCliJs) continue;
+
+    const siblingNode = path.join(dir, nodeExeName);
+    if (fs.existsSync(siblingNode)) {
+      return { nodeBin: siblingNode, npmCliJs, useElectronAsNode: false };
+    }
+    if (!fallbackCandidate) {
+      fallbackCandidate = { nodeBin: process.execPath, npmCliJs, useElectronAsNode: true };
+    }
+  }
+
+  return fallbackCandidate;
+}
+
+export function resolveNpmInvocation(args = []) {
+  const found = findSystemNpmCli();
+  if (found) {
     return {
-      file: process.execPath,
-      args: [npmCliJs, ...args],
-      shell: false
+      file: found.nodeBin,
+      args: [found.npmCliJs, ...args],
+      shell: false,
+      envExtra: found.useElectronAsNode ? { ELECTRON_RUN_AS_NODE: '1' } : null
     };
   }
+  const safeArgs = process.platform === 'win32' ? args.map(quoteWinCmdArg) : [...args];
   return {
     file: process.platform === 'win32' ? 'npm.cmd' : 'npm',
-    args,
-    shell: process.platform === 'win32'
+    args: safeArgs,
+    shell: process.platform === 'win32',
+    envExtra: null
   };
 }
 
@@ -326,7 +394,8 @@ function runNpmViewVersion(pkgName, execFileImpl = null) {
       {
         timeout: 8000,
         windowsHide: true,
-        shell: inv.shell
+        shell: inv.shell,
+        ...(inv.envExtra ? { env: { ...process.env, ...inv.envExtra } } : {})
       },
       (err, stdout) => {
         if (err) {
@@ -493,6 +562,7 @@ export async function installManagedCli(
         cwd: installDir,
         windowsHide: true,
         shell: inv.shell,
+        env: inv.envExtra ? { ...process.env, ...inv.envExtra } : process.env,
         stdio: ['ignore', 'pipe', 'pipe']
       });
 

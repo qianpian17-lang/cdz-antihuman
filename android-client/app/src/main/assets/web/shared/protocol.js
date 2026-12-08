@@ -1,5 +1,5 @@
 export const PROTOCOL_VERSION = '1.0.0';
-export const HOST_VERSION = '1.0.0';
+export const HOST_VERSION = '1.0.1';
 
 export const ENVELOPE_TYPES = Object.freeze({
   REQ: 'req',

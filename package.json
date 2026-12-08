@@ -1,6 +1,6 @@
 {
   "name": "dsh-multi-agent-ide-platform",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "private": true,
   "description": "基于 Java 与 WebSocket 的插件化多 AI 编程助手远程控制平台（DSH 监控台 / IDE 总控制端）",
