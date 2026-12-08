@@ -42,6 +42,19 @@ async function afterPack(context) {
   console.log(
     `[afterPack] Embedded ${iconFile.icons.length} icons into ${path.basename(exePath)} (group=${targetId}, lang=${targetLang})`
   );
+
+  const runtimePcIde = path.join(context.appOutDir, 'resources', 'runtime', 'pc-ide');
+  const wsPkg = path.join(runtimePcIde, 'node_modules', 'ws', 'package.json');
+  if (!fs.existsSync(wsPkg)) {
+    throw new Error(`[afterPack] Missing required dependency in packaged runtime: ${wsPkg}`);
+  }
+  for (const forbidden of ['data', 'scripts']) {
+    const forbiddenPath = path.join(runtimePcIde, forbidden);
+    if (fs.existsSync(forbiddenPath)) {
+      throw new Error(`[afterPack] Forbidden directory leaked into packaged runtime: ${forbiddenPath}`);
+    }
+  }
+  console.log('[afterPack] Verified runtime/pc-ide/node_modules/ws present and data/scripts excluded');
 }
 
 module.exports = afterPack;

@@ -76,16 +76,23 @@ function findAvailablePort(preferredPort, host = '127.0.0.1') {
   });
 }
 
-async function waitForBackendReady(timeoutMs = 15000) {
+function appendTail(prev, chunk, max = 4000) {
+  const combined = `${prev || ''}${chunk || ''}`;
+  return combined.length > max ? combined.slice(-max) : combined;
+}
+
+async function waitForBackendReady(timeoutMs = 15000, getFailure = null) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     if (await checkBackendHealth()) return true;
-    if (backendChild && backendChild.exitCode !== null) {
-      throw new Error(`PC IDE 后台服务异常退出 (code=${backendChild.exitCode})`);
+    const failure = typeof getFailure === 'function' ? getFailure({ timedOut: false }) : null;
+    if (failure) {
+      throw new Error(failure);
     }
     await new Promise((r) => setTimeout(r, 250));
   }
-  throw new Error('等待本地 PC IDE 后台服务就绪超时');
+  const timeoutFailure = typeof getFailure === 'function' ? getFailure({ timedOut: true }) : null;
+  throw new Error(timeoutFailure || '等待本地 PC IDE 后台服务就绪超时');
 }
 
 function resolveRuntimePaths() {
@@ -123,18 +130,77 @@ async function ensureBackendRunning() {
     ...wssPortEnv
   };
 
-  backendChild = spawn(process.execPath, ['--no-warnings', serverEntry], {
+  const child = spawn(process.execPath, ['--no-warnings', serverEntry], {
     env: childEnv,
     stdio: ['ignore', 'pipe', 'pipe'],
     windowsHide: true
   });
-  backendChild.stdout?.on('data', () => {});
-  backendChild.stderr?.on('data', () => {});
-  backendChild.once('exit', () => {
-    backendChild = null;
+  backendChild = child;
+
+  let exitState = null;
+  let spawnError = null;
+  let stdoutTail = '';
+  let stderrTail = '';
+
+  child.stdout?.on('data', (buf) => {
+    stdoutTail = appendTail(stdoutTail, buf.toString('utf8'));
+  });
+  child.stderr?.on('data', (buf) => {
+    stderrTail = appendTail(stderrTail, buf.toString('utf8'));
+  });
+  child.once('error', (err) => {
+    spawnError = err;
+  });
+  child.once('exit', (code, signal) => {
+    exitState = { code, signal };
+    if (backendChild === child) {
+      backendChild = null;
+    }
   });
 
-  await waitForBackendReady(15000);
+  const persistStartupFailureLog = (reason) => {
+    try {
+      const logPath = path.join(app.getPath('userData'), 'logs', 'backend-startup.log');
+      fs.mkdirSync(path.dirname(logPath), { recursive: true });
+      const content = [
+        `timestamp: ${new Date().toISOString()}`,
+        `serverEntry: ${serverEntry}`,
+        `activeHttpPort: ${activeHttpPort}`,
+        `reason: ${reason}`,
+        '--- stderrTail ---',
+        stderrTail || '(empty)',
+        '--- stdoutTail ---',
+        stdoutTail || '(empty)',
+        ''
+      ].join('\n');
+      fs.writeFileSync(logPath, content, 'utf8');
+      return logPath;
+    } catch {
+      return '';
+    }
+  };
+
+  await waitForBackendReady(15000, ({ timedOut } = {}) => {
+    const snippetSource = (stderrTail || stdoutTail).trim();
+    const snippet = snippetSource ? `\n\n${snippetSource.slice(-600)}` : '';
+    if (spawnError) {
+      const reason = `PC IDE 后台服务进程启动失败: ${spawnError.message}`;
+      const logPath = persistStartupFailureLog(reason);
+      return `${reason}${logPath ? `\n日志: ${logPath}` : ''}`;
+    }
+    if (exitState) {
+      const sigPart = exitState.signal ? `, signal=${exitState.signal}` : '';
+      const reason = `PC IDE 后台服务异常退出 (code=${exitState.code ?? 'null'}${sigPart})${snippet}`;
+      const logPath = persistStartupFailureLog(reason);
+      return `${reason}${logPath ? `\n\n日志: ${logPath}` : ''}`;
+    }
+    if (timedOut) {
+      const reason = `等待本地 PC IDE 后台服务就绪超时${snippet}`;
+      const logPath = persistStartupFailureLog(reason);
+      return `${reason}${logPath ? `\n\n日志: ${logPath}` : ''}`;
+    }
+    return null;
+  });
 }
 
 function stopBackendChild() {

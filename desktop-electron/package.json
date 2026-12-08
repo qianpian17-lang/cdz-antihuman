@@ -1,7 +1,7 @@
 {
   "name": "dsh-ide-desktop",
   "productName": "CDZ antihuman",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "CDZ antihuman 多 AI 编程助手协同 IDE 桌面端",
   "main": "src/main.cjs",
   "private": true,
@@ -45,6 +45,13 @@
           "!scripts",
           "!.tmp/**",
           "!.tmp"
+        ]
+      },
+      {
+        "from": "../pc-ide/node_modules",
+        "to": "runtime/pc-ide/node_modules",
+        "filter": [
+          "**/*"
         ]
       },
       {

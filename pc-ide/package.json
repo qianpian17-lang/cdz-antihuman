@@ -1,6 +1,6 @@
 {
   "name": "dsh-pc-ide",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "DSH 多 AI 编程助手协同 IDE 总控制端 (Node.js 内核 + WebSocket 服务)",
   "main": "src/index.js",
